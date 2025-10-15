@@ -1,29 +1,29 @@
 import { Dispatch, SetStateAction } from "react";
+import { ALL_SHAPES, Food } from "../../assets/constants";
 
-type OrdersProps = {
-    orders: string[];
-    setOrders: Dispatch<SetStateAction<string[]>>;
-};
-function Orders({ orders, setOrders }: OrdersProps) {
+export function FoodItem({ order }: { order: Food }) {
+    const { shape, color } = order;
+    return <>{ALL_SHAPES[shape][color]}</>;
+}
+
+function Orders({
+    orders,
+    setOrders,
+}: {
+    orders: Food[];
+    setOrders: Dispatch<SetStateAction<Food[]>>;
+}) {
     function createOrder() {
-        const rand = Math.floor(Math.random() * 2);
-        let order = "";
-
-        if (rand % 2 == 0) {
-            order = "🔵";
-        } else {
-            order = "🟥";
-        }
-
         setOrders((prevOrders) => {
-            return [...prevOrders, order];
+            return [...prevOrders, new Food()];
         });
     }
-
     return (
         <>
             <button onClick={createOrder}>CREATE ORDER</button>
-            {orders}
+            {orders.map((order, index) => (
+                <FoodItem key={index} order={order} />
+            ))}
         </>
     );
 }
