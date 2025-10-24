@@ -1,0 +1,75 @@
+/* ⬜ : 🟥🟧🟨🟩🟦🟪 */
+/* ⚪ : 🔴🟠🟡🟢🔵🟣 */
+
+@use 'assets/constants'
+
+#root
+    padding: 1em
+
+    display: grid
+
+    grid-template-columns: 5rem 1fr 5rem
+    grid-template-rows: 5rem 1fr
+    grid-template-areas: "orders shapes other" "orders main colors"
+    gap: 1rem
+
+.attributes
+    display: flex
+    justify-content: space-around
+    gap: .75rem
+
+    &.shapes
+        grid-area: shapes
+
+    &.colors
+        grid-area: colors
+
+        flex-direction: column
+
+.orders
+    grid-area: orders
+    display: flex
+    flex-direction: column
+    gap: .75rem
+
+.food-item
+    font-size: 2rem
+    background-color: constants.$blue
+    margin: .1em
+    border-radius: .2em
+
+    display: flex
+    align-items: center
+    justify-content: center
+
+    aspect-ratio: 1
+
+.hands
+    grid-area: main
+
+    background-color: constants.$background-main
+
+    .food-item
+        position: absolute
+
+        width: 5rem
+        border-radius: 50%
+
+button
+    aspect-ratio: 1
+    background-color: constants.$background-dark
+    font-family: inherit
+    border: none
+
+    border-radius: .5rem
+    box-shadow: 0rem .5rem constants.$box-shadow
+
+    transition: all .1s ease-in
+
+    &:hover
+        box-shadow: 0 .25rem constants.$box-shadow
+        translate: 0rem .25rem
+
+    &:active
+        box-shadow: 0 0 constants.$box-shadow
+        translate: 0rem .5rem

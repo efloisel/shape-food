@@ -1,11 +1,11 @@
 import { Reducer, useReducer, useState } from "react";
-import "./App.css";
+import "./App.sass";
 import Orders, { FoodItem } from "./components/Orders/Orders";
 import { Color, Food, Shape } from "./assets/constants";
 
 function myReducer(state: Food, action: Partial<Food>) {
-    Object.assign(state, action)
-    return new Food(false, state)
+    Object.assign(state, action);
+    return new Food(false, state);
 }
 
 function App() {
@@ -25,21 +25,28 @@ function App() {
 
     return (
         <>
-            <button onClick={() => dispatch({ shape: Shape.CIRCLE })}>
-                ⚪
-            </button>
-            <button onClick={() => dispatch({ shape: Shape.SQUARE })}>
-                ⬜
-            </button>
-            <button onClick={() => dispatch({ color: Color.RED })}>
-                RED
-            </button>
-            <button onClick={() => dispatch({ color: Color.BLUE })}>
-                BLUE
-            </button>
-            Hands: <FoodItem order={hands} />
-            <button onClick={completeOrder}> SEND ORDER </button>
+            <section className="hands">
+                Hands: <FoodItem order={hands} />{" "}
+                <button onClick={completeOrder}> SEND ORDER </button>
+            </section>
             <Orders orders={orders} setOrders={setOrders} />
+
+            <article className="attributes shapes">
+                <button onClick={() => dispatch({ shape: Shape.CIRCLE })}>
+                    ⚪
+                </button>
+                <button onClick={() => dispatch({ shape: Shape.SQUARE })}>
+                    ⬜
+                </button>
+            </article>
+            <article className="attributes colors">
+                <button onClick={() => dispatch({ color: Color.RED })}>
+                    RED
+                </button>
+                <button onClick={() => dispatch({ color: Color.BLUE })}>
+                    BLUE
+                </button>
+            </article>
         </>
     );
 }

@@ -3,7 +3,7 @@ import { ALL_SHAPES, Food } from "../../assets/constants";
 
 export function FoodItem({ order }: { order: Food }) {
     const { shape, color } = order;
-    return <>{ALL_SHAPES[shape][color]}</>;
+    return <div className="food-item">{ALL_SHAPES[shape][color]}</div>;
 }
 
 function Orders({
@@ -19,12 +19,12 @@ function Orders({
         });
     }
     return (
-        <>
+        <section className="orders">
             <button onClick={createOrder}>CREATE ORDER</button>
             {orders.map((order, index) => (
                 <FoodItem key={index} order={order} />
             ))}
-        </>
+        </section>
     );
 }
 
